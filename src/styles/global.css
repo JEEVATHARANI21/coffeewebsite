@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   ATELIER COFFEE — GLOBAL STYLES & LUXURY MOTION DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --bg-dark: #0f0907;
+  --bg-espresso: #160e0b;
+  --bg-chocolate: #221511;
+  --bg-cream: #faf6f0;
+  --bg-cream-card: #f3ece4;
+  --bg-glass-dark: rgba(22, 14, 11, 0.75);
+  --bg-glass-light: rgba(250, 246, 240, 0.85);
+
+  --color-caramel: #c88a58;
+  --color-caramel-accent: #e09963;
+  --color-gold: #d4a373;
+  --color-amber: #e08738;
+  --color-cream: #faf6f0;
+  --color-cream-muted: #d8cebe;
+  --color-espresso-text: #1c120e;
+  --color-espresso-subtle: #4a3831;
+  --color-border-dark: rgba(200, 138, 88, 0.2);
+  --color-border-light: rgba(28, 18, 14, 0.12);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Syne', sans-serif;
+
+  /* Easing & Transitions */
+  --ease-out-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --transition-fast: 0.3s var(--ease-out-smooth);
+  --transition-medium: 0.6s var(--ease-out-smooth);
+  --transition-slow: 1s var(--ease-out-smooth);
+}
+
+/* Dark theme default for smooth scroll canvas background */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-dark);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-caramel);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-amber);
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--color-caramel);
+  color: var(--bg-dark);
+}
+
+/* Global Typography Helpers */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-sans {
+  font-family: var(--font-sans);
+}
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tracking-widest-editorial {
+  letter-spacing: 0.25em;
+}
+.tracking-tight-editorial {
+  letter-spacing: -0.03em;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2.2rem;
+  background-color: var(--color-caramel);
+  color: var(--bg-dark);
+  font-family: var(--font-sans);
+  font-size: 0.825rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-caramel);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-out-smooth), background-color 0.4s var(--ease-out-smooth), border-color 0.4s var(--ease-out-smooth), color 0.4s var(--ease-out-smooth), box-shadow 0.4s var(--ease-out-smooth);
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-cream);
+  border-color: var(--color-cream);
+  color: var(--bg-dark);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 25px -5px rgba(200, 138, 88, 0.3);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2.2rem;
+  background-color: transparent;
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  font-size: 0.825rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid rgba(250, 246, 240, 0.3);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-out-smooth), border-color 0.4s var(--ease-out-smooth), background-color 0.4s var(--ease-out-smooth);
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-caramel);
+  background-color: rgba(200, 138, 88, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Glassmorphism Utilities */
+.glass-dark {
+  background: var(--bg-glass-dark);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.glass-card-dark {
+  background: rgba(22, 14, 11, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-dark);
+}
+
+.glass-card-light {
+  background: rgba(250, 246, 240, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-light);
+}
+
+/* Animated Underline for Links */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-caramel);
+  transition: width 0.35s var(--ease-out-smooth);
+}
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
